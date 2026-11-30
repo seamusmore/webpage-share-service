@@ -618,7 +618,7 @@ const server = http.createServer(async (req, res) => {
           }
           
           // 文件名校验（添加调试日志）
-          const filenameValid = /^[a-zA-Z0-9_\u4e00-\u9fa5\s-]+\.(html|htm)$/i.test(filename);
+          const filenameValid = /^[a-zA-Z0-9_\u4e00-\u9fa5\s-()（）]+\.(html|htm)$/i.test(filename);
           console.log('📝 文件名验证:', filename, '有效=', filenameValid);
           if (!filenameValid) {
             res.writeHead(400, { 'Content-Type': 'application/json' });
@@ -1104,7 +1104,7 @@ const server = http.createServer(async (req, res) => {
           }
           
           // 文件名格式校验
-          const filenameValid = /^[a-zA-Z0-9_\u4e00-\u9fa5\s-]+\.(html|htm)$/i.test(new_filename);
+          const filenameValid = /^[a-zA-Z0-9_\u4e00-\u9fa5\s-()（）]+\.(html|htm)$/i.test(new_filename);
           if (!filenameValid) {
             res.writeHead(400, { 'Content-Type': 'application/json' });
             res.end(JSON.stringify({ error: '新文件名无效，必须以 .html 或 .htm 结尾' }));
@@ -1357,7 +1357,7 @@ const server = http.createServer(async (req, res) => {
           }
 
           // 文件名格式校验（与上传校验一致，防路径穿越）
-          if (!/^[a-zA-Z0-9_\u4e00-\u9fa5\s-]+\.(html|htm)$/i.test(filename)) {
+          if (!/^[a-zA-Z0-9_\u4e00-\u9fa5\s-()（）]+\.(html|htm)$/i.test(filename)) {
             res.writeHead(400, { 'Content-Type': 'application/json' });
             res.end(JSON.stringify({ error: '文件名无效' }));
             return;
